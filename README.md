@@ -14,11 +14,11 @@ A public dbt plus Duckdb piepline over ~692k real job postings, rebuilt and repu
 | What I Built | How I Implemented | Where to Look
 | --- | --- | --- |
 | **dbt pipeline** | sources → cleaned model → insight marts | ['analytics/models'](./dbt-duckdb-pipeline/analytics/models/) |
-| **Data tests** | `unique` / `not_null` on every mart grain | [`schema.yml`](./analytics/models/schema.yml) |
+| **Data tests** | `unique` / `not_null` on every mart grain | [`schema.yml`](/dbt-duckdb-pipeline/analytics/models/schema.yml) |
 | **Hosted dbt docs** | lineage, descriptions, column tests | [Live docs site](https://kelvinattoh.github.io/dbt-Data-Engineering-Course/)|
 | **Public CI** | build + test + publish on every push | [Actions workflow](https://github.com/KelvinAttoh/dbt-Data-Engineering-Course/actions) |
-| **Environments** | local `dev` vs CI `prod` targets | [`ci/profiles.yml`](./ci/profiles.yml) |
-| **Published warehouse** | one `ATTACH` queryable by anyone | [`Query it`](../dbt-duckdb-pipeline/)
+| **Environments** | local `dev` vs CI `prod` targets | [`ci/profiles.yml`](./dbt-duckdb-pipeline/ci/profiles.yml) |
+| **Published warehouse** | one `ATTACH` queryable by anyone | [`Query it`](./dbt-duckdb-pipeline/)
 
 
 ## ⚙️ The dbt Pipeline
@@ -33,11 +33,11 @@ And the dbt features doing the work:
 
 | dbt Feature | How to Use it |
 | --- | --- |
-| Declared sources (no hardcoded paths in SQL) | [`source.yml`](analytics/models/source.yml) + `source('raw' + 'job postings')` |
+| Declared sources (no hardcoded paths in SQL) | [`source.yml`](./dbt-duckdb-pipeline/analytics/models/source.yml) + `source('raw' + 'job postings')` |
 | Model dependencies | `ref()` everywhere downstream; dbt resolves order and parallelism |
 | Materializations | project default `table`; staging override to `view` |
-| Data tests | unique / not_null on mart grains in [`schema.yml`](analytics/models/schema.yml) |
-| Environments | local `dev` vs CI `prod` targets [`ci/profiles.yml`](./ci/profiles.yml) |
+| Data tests | unique / not_null on mart grains in [`schema.yml`](/dbt-duckdb-pipeline/analytics/models/schema.yml) |
+| Environments | local `dev` vs CI `prod` targets [`ci/profiles.yml`](./dbt-duckdb-pipeline/ci/profiles.yml) |
 
 `dbt build` compiles SQL, materializes models, and fails the run if any test fails — same command locally and in CI.
 

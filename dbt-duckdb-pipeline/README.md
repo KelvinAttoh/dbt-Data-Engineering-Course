@@ -44,7 +44,7 @@ And the dbt features doing the work:
 
 ## 🚀 Production
 
-GitHub Actions runs the whole pipeline — no laptop required: [`.github/workflows/dbt_build.yml`](../dbt-duckdb-pipeline/.github/workflows/dbt.build.yml)
+GitHub Actions runs the whole pipeline — no laptop required: [`.github/workflows/dbt_build.yml`](.github/workflows/dbt.build.yml)
 
 | Trigger | What Happens |
 | --- | --- |
